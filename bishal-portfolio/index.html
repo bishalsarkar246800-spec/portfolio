@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bishal — Data Scientist & ML Engineer</title>
+  <meta name="description" content="I build intelligent machine learning models and data systems that shape the world. Data Scientist & ML Engineer." />
+  <link rel="stylesheet" href="style.css?v=1788210954" />
+
+  <!-- Google Fonts: Silkscreen (Pixel), Caveat (Handwritten), Plus Jakarta Sans (Headings), JetBrains Mono (Code/Tags) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="site-body">
+
+  <!-- Background subtle grain / dark mat texture -->
+  <div class="bg-noise-overlay"></div>
+  <div class="bg-ambient-glow"></div>
+
+  <!-- Audio FX Toggle Button -->
+  <button class="sound-toggle-btn" id="soundToggle" title="Toggle 8-bit Sound FX" aria-label="Toggle Sound">
+    <span class="sound-icon" id="soundIcon">🔊</span>
+    <span class="sound-label" id="soundLabel">FX ON</span>
+  </button>
+
+  <!-- Sticky / Fixed Top Navigation Bar -->
+  <header class="site-header">
+    <div class="header-container">
+      
+      <!-- Left: Pink Smiley & Navigation Tabs -->
+      <div class="header-left">
+        <!-- Pink Smiley Avatar Button (Interactive Confetti Easter Egg) -->
+        <button class="pink-smiley-badge" id="smileyBtn" title="Click for happy confetti!" aria-label="Robin Logo">
+          <svg class="smiley-svg" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="18" fill="#f472b6"/>
+            <!-- Eyes & smile -->
+            <ellipse cx="12.5" cy="14" rx="2" ry="2.6" fill="#14130e"/>
+            <ellipse cx="23.5" cy="14" rx="2" ry="2.6" fill="#14130e"/>
+            <path d="M 11.5 21.5 C 13.5 26.5, 22.5 26.5, 24.5 21.5" stroke="#14130e" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          </svg>
+        </button>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-links" id="mainNav">
+          <a href="#hero" class="nav-link active" data-section="hero">
+            <span class="nav-star">★</span>
+            <span class="nav-text">HOME</span>
+          </a>
+          <a href="#about" class="nav-link" data-section="about">
+            <span class="nav-icon">👤</span>
+            <span class="nav-text">ABOUT</span>
+          </a>
+          <a href="#case-studies" class="nav-link" data-section="case-studies">
+            <span class="nav-icon">⊞</span>
+            <span class="nav-text">CASE STUDY</span>
+          </a>
+          <a href="#playground" class="nav-link" data-section="playground">
+            <span class="nav-icon">◆</span>
+            <span class="nav-text">PLAYGROUND</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Right: Social Circles & Contact Pill -->
+      <div class="header-right">
+        <div class="social-circles">
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/in/bishal18sarkar" target="_blank" rel="noreferrer" class="social-circle circle-linkedin" title="LinkedIn" aria-label="LinkedIn">
+            <span class="social-text">in</span>
+          </a>
+          
+          <!-- GitHub -->
+          <a href="https://github.com/bishalsarkar246800-spec" target="_blank" rel="noreferrer" class="social-circle circle-github" title="GitHub" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Contact Pill Button -->
+        <button class="nav-contact-btn" id="navContactBtn" aria-label="Open Contact Modal">
+          <span class="nav-heart">♡</span>
+          <span class="nav-contact-text">CONTACT</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="site-main">
+
+    <!-- ============================================== -->
+    <!-- HERO SECTION (Exact Match with Reference Image) -->
+    <!-- ============================================== -->
+    <section class="hero-section" id="hero">
+      <div class="hero-stage">
+
+        <!-- Top Row: "my name is" + Wavy Underline & Upper Stickers -->
+        <div class="hero-top-elements">
+          
+          <!-- Sticker 1: MADE THINGS (Draggable) -->
+          <div class="sticker-pill sticker-made-things draggable-item" id="stickerMadeThings" title="Drag me!">
+            <span class="sticker-text">MADE THINGS</span>
+          </div>
+
+          <!-- "my name is" handwritten script -->
+          <div class="name-intro-wrap">
+            <span class="handwritten-intro">my name is</span>
+            <div class="squiggle-underline">
+              <svg width="72" height="10" viewBox="0 0 72 10" fill="none">
+                <path d="M2 3.5 Q 36 7.5 70 2.5" stroke="#e8e8df" stroke-width="2" stroke-linecap="round"/>
+                <path d="M6 7.5 Q 36 10 66 6.5" stroke="#e8e8df" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Sticker 2: SWEAT THE DETAILS (Draggable) -->
+          <div class="sticker-pill sticker-sweat-details draggable-item" id="stickerSweatDetails" title="Drag me!">
+            <span class="sticker-text">SWEAT THE DETAILS</span>
+          </div>
+
+        </div>
+
+        <!-- Center Master Pixel Artwork: ROBIN with Organic Hand-Drawn Sketches & Crop Box -->
+        <div class="robin-master-canvas-container">
+          
+          <!-- Sticker 3: Product Designer with Curved Hand-Drawn Arrow (Draggable) -->
+          <div class="sticker-tape-wrap tape-product-designer draggable-item" id="stickerProductDesigner" title="Drag me!">
+            <div class="tape-product-designer-inner">
+              <span class="tape-text-handwritten">Data Scientist</span>
+            </div>
+            <!-- Organic Hand-Drawn Curved Arrow pointing up and right -->
+            <svg class="hand-arrow arrow-to-box" width="40" height="32" viewBox="0 0 40 32" fill="none">
+              <path d="M 4 28 C 12 18, 24 10, 34 5" stroke="#dedecf" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M 24 4 L 35 4.5 L 34 15" stroke="#dedecf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <!-- The ROBIN Pixel & Crop Composition -->
+          <div class="robin-frame-wrapper" id="robinFrame">
+            
+            <!-- Red Sketched Organic Bounding Box around ROBIN -->
+            <svg class="sketch-rect-red" viewBox="0 0 440 130" preserveAspectRatio="none">
+              <path d="M 12 8 Q 220 2 428 7 Q 434 65 428 122 Q 220 127 10 123 Q 4 65 12 8 Z" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <!-- Light Cyan/Blue Sketched Organic Bounding Box around BIN -->
+            <svg class="sketch-rect-blue" viewBox="0 0 230 130" preserveAspectRatio="none">
+              <path d="M 8 7 Q 115 3 222 8 Q 226 65 222 122 Q 115 126 8 123 Q 4 65 8 7 Z" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <!-- Translucent Crop Selection Box with 4 Dark L-Corner Handles -->
+            <div class="crop-selection-overlay" id="cropBox">
+              <div class="crop-corner corner-top-left"></div>
+              <div class="crop-corner corner-top-right"></div>
+              <div class="crop-corner corner-bottom-left"></div>
+              <div class="crop-corner corner-bottom-right"></div>
+            </div>
+
+            <!-- Big 8-Bit Pixel Typography "BISHAL" -->
+            <div class="pixel-robin-letters" aria-label="BISHAL">
+              <span class="pixel-char">B</span>
+              <span class="pixel-char">I</span>
+              <span class="pixel-char">S</span>
+              <span class="pixel-char">H</span>
+              <span class="pixel-char">A</span>
+              <span class="pixel-char">L</span>
+            </div>
+
+          </div>
+
+          <!-- Sticker 4: Chicago, IL with Curved Hand-Drawn Arrow (Draggable) -->
+          <div class="sticker-tape-wrap tape-chicago draggable-item" id="stickerChicago" title="Drag me!">
+            <svg class="hand-arrow arrow-to-crop" width="38" height="30" viewBox="0 0 38 30" fill="none">
+              <path d="M 34 26 C 26 16, 16 10, 6 4" stroke="#dedecf" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M 16 3 L 5 4 L 8 15" stroke="#dedecf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="tape-chicago-inner">
+              <span class="tape-text-handwritten">Chicago, IL</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Live Status Row -->
+        <div class="status-indicator-row">
+          <span class="status-blue-dot"></span>
+          <span class="status-text-uppercase">OPEN TO NEW WORK AND GOOD PROBLEMS</span>
+        </div>
+
+        <!-- Left & Right Floating Circular Avatars with Terracotta Borders -->
+        <div class="floating-avatar avatar-orbit-left" id="avatarLeft" title="Robin — smiling outdoors">
+          <div class="avatar-border-ring">
+            <img src="assets/avatar_smiling.jpg" alt="Front-facing portrait in circle" class="avatar-photo" />
+          </div>
+        </div>
+
+        <div class="floating-avatar avatar-orbit-right" id="avatarRight" title="Robin — yellow cap profile">
+          <div class="avatar-border-ring">
+            <img src="assets/avatar_profile.jpg" alt="Profile portrait looking right in circle" class="avatar-photo" />
+          </div>
+        </div>
+
+        <!-- Main Headline -->
+        <div class="main-headline-container">
+          <h1 class="hero-headline">
+            <span class="headline-line-1">
+              I build intelligent models that 
+              <span class="badge-icon badge-green-eye" title="Machine Learning Accuracy">
+                <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                  <circle cx="18" cy="18" r="17" fill="#10b981"/>
+                  <circle cx="18" cy="18" r="11" fill="#14130e"/>
+                  <circle cx="18" cy="18" r="5.5" fill="#34d399"/>
+                  <circle cx="16.5" cy="16" r="1.8" fill="#ffffff"/>
+                </svg>
+              </span>
+            </span>
+            <br />
+            <span class="headline-line-2">
+              shape the world. 
+              <span class="badge-icon badge-pink-flower" title="Data Science & AI Innovation">
+                <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                  <g fill="#f472b6">
+                    <circle cx="18" cy="8" r="5.5"/>
+                    <circle cx="25.5" cy="11.5" r="5.5"/>
+                    <circle cx="28" cy="18" r="5.5"/>
+                    <circle cx="25.5" cy="24.5" r="5.5"/>
+                    <circle cx="18" cy="28" r="5.5"/>
+                    <circle cx="10.5" cy="24.5" r="5.5"/>
+                    <circle cx="8" cy="18" r="5.5"/>
+                    <circle cx="10.5" cy="11.5" r="5.5"/>
+                    <circle cx="18" cy="18" r="5.8" fill="#fbbf24"/>
+                  </g>
+                </svg>
+              </span>
+            </span>
+          </h1>
+        </div>
+
+        <!-- Primary Hero CTA Button -->
+        <div class="hero-cta-wrapper">
+          <button class="hero-contact-button" id="heroCtaBtn">
+            <span class="blue-arrow-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"/>
+                <polyline points="7 7 17 7 17 17"/>
+              </svg>
+            </span>
+            <span class="cta-label-text">CONTACT ME</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    
+
+    <!-- ============================================== -->
+    <!-- ABOUT SECTION (Interactive Scrapbook & Polaroids) -->
+    <!-- ============================================== -->
+    <section class="content-section about-section" id="about">
+      <!-- Top Arched Sketch Divider -->
+      <div class="about-top-arch">
+        <svg class="arch-line-svg" viewBox="0 0 1200 35" fill="none">
+          <path d="M 10 30 Q 600 4 1190 30" stroke="rgba(255, 255, 255, 0.22)" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="about-stage-wrapper">
+        
+        <!-- Left Handwritten Label -->
+        <div class="about-left-header">
+          <span class="handwritten-about-tag">about me!</span>
+        </div>
+
+        <div class="about-composition-grid">
+          
+          <!-- Left Polaroid Card (User Portrait) -->
+          <div class="about-polaroid polaroid-tilt-left" id="polaroidRobin">
+            <div class="washi-tape-piece tape-tl"></div>
+            <div class="washi-tape-piece tape-tr"></div>
+            <div class="polaroid-inner-frame">
+              <img src="assets/avatar_profile.jpg" alt="Biswal profile portrait" class="polaroid-photo" />
+            </div>
+            <div class="polaroid-bottom-bar">
+              <span class="polaroid-caption-year">2026</span>
+            </div>
+          </div>
+
+          <!-- Center Story & Badges -->
+          <div class="about-center-dialogue">
+            <!-- [what's up] Box -->
+            <div class="whats-up-box" id="whatsUpBox">
+              <span class="whats-up-title">what's up</span>
+            </div>
+
+            <!-- Handwritten Bio Text -->
+            <p class="about-handwritten-bio">
+              I'm a <strong>B.Tech CSE (Data Science & Machine Learning)</strong> student at <strong>LPU</strong>, currently in my second year. 
+              ✨ I care about the small details, the edge cases everyone forgets, and building intelligent software that genuinely shapes the world and makes someone's day easier. 🎨
+            </p>
+
+            <!-- 4 Jagged Stamp Badges with Emoji Chips -->
+            <div class="torn-badges-container">
+              <!-- Row 1 -->
+              <div class="torn-badge-row">
+                <!-- Machine Learning -->
+                <div class="stamp-pill-group">
+                  <button class="torn-stamp-btn stamp-gold" data-skill="Machine Learning">
+                    <span class="stamp-btn-text">Machine Learning</span>
+                  </button>
+                  <div class="stamp-icon-chip chip-gold">
+                    <span class="chip-emoji">🧠</span>
+                  </div>
+                </div>
+
+                <!-- Deep Learning & NLP -->
+                <div class="stamp-pill-group">
+                  <button class="torn-stamp-btn stamp-emerald" data-skill="Deep Learning & NLP">
+                    <span class="stamp-btn-text">Deep Learning & NLP</span>
+                  </button>
+                  <div class="stamp-icon-chip chip-emerald">
+                    <span class="chip-emoji">🤖</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 2 -->
+              <div class="torn-badge-row">
+                <!-- Data Analytics -->
+                <div class="stamp-pill-group">
+                  <button class="torn-stamp-btn stamp-rose" data-skill="Data Analytics">
+                    <span class="stamp-btn-text">Data Analytics</span>
+                  </button>
+                  <div class="stamp-icon-chip chip-rose">
+                    <span class="chip-emoji">📊</span>
+                  </div>
+                </div>
+
+                <!-- AI Engineering -->
+                <div class="stamp-pill-group">
+                  <button class="torn-stamp-btn stamp-blue" data-skill="AI Engineering">
+                    <span class="stamp-btn-text">AI Engineering</span>
+                  </button>
+                  <div class="stamp-icon-chip chip-blue">
+                    <span class="chip-emoji">⚡</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Polaroid Card (Workspace Setup) -->
+          <div class="about-polaroid polaroid-tilt-right" id="polaroidStudio">
+            <div class="washi-tape-piece tape-tl"></div>
+            <div class="washi-tape-piece tape-tr"></div>
+            <div class="polaroid-inner-frame">
+              <img src="assets/workspace_setup.jpg" alt="Developer workstation setup" class="polaroid-photo" />
+            </div>
+            <div class="polaroid-bottom-bar">
+              <span class="polaroid-caption-desc">my workspace</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    
+
+    <!-- ============================================== -->
+    <!-- CASE STUDIES SECTION -->
+    <!-- ============================================== -->
+    <section class="content-section case-studies-section" id="case-studies">
+      <div class="projects-showcase-container">
+        
+        <!-- PROJECT 01: Email / Spam Classifier (Royal Blue Chamfered Banner) -->
+        <article class="chamfer-project-card card-theme-blue" id="projectSpamClassifier">
+          <!-- Top Chamfered Notch Tag -->
+          <div class="chamfer-notch-tab">
+            <span class="notch-diamond">◆</span>
+            <span class="notch-label">PROJECT 01</span>
+          </div>
+
+          <div class="chamfer-card-inner">
+            
+            <!-- Left Info Column -->
+            <div class="chamfer-info-col">
+              <div class="project-date-dot-row">
+                <span class="date-dot"></span>
+                <span class="project-date-text">MAR 19, 2026</span>
+              </div>
+
+              <h2 class="chamfer-project-title">Email / Spam Classifier</h2>
+
+              <p class="chamfer-project-desc">
+                Machine learning NLP classification pipeline built to detect phishing, malicious payloads, and unsolicited spam with 99.2% accuracy in real-time.
+              </p>
+
+              <button class="chamfer-view-btn view-project-btn" data-project-id="spam_classifier">
+                <span class="btn-text">VIEW PROJECT</span>
+                <span class="btn-arrow">↗</span>
+              </button>
+
+              <!-- Bottom Angled Tag Chips -->
+              <div class="chamfer-tags-row">
+                <span class="chamfer-chip">MACHINE LEARNING</span>
+                <span class="chamfer-chip">NLP & PYTHON</span>
+                <span class="chamfer-chip">DATA SCIENCE</span>
+              </div>
+            </div>
+
+            <!-- Right Framed Photo Column with Washi Tapes -->
+            <div class="chamfer-media-col">
+              <div class="chamfer-media-frame">
+                <div class="media-tape tape-tl"></div>
+                <div class="media-tape tape-tr"></div>
+                <div class="media-tape tape-br"></div>
+                <img src="assets/project_spam_classifier.jpg" alt="Email spam classifier mobile and web application" class="chamfer-media-img" />
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+        <!-- PROJECT 02: SoftwareForge (Dark Charcoal Chamfered Banner) -->
+        <article class="chamfer-project-card card-theme-dark" id="projectSoftwareForge">
+          <!-- Top Chamfered Notch Tag -->
+          <div class="chamfer-notch-tab">
+            <span class="notch-diamond">◆</span>
+            <span class="notch-label">PROJECT 02</span>
+          </div>
+
+          <div class="chamfer-card-inner">
+            
+            <!-- Left Info Column -->
+            <div class="chamfer-info-col">
+              <div class="project-date-dot-row">
+                <span class="date-dot"></span>
+                <span class="project-date-text">MAR 2, 2026</span>
+              </div>
+
+              <h2 class="chamfer-project-title">SoftwareForge</h2>
+
+              <p class="chamfer-project-desc">
+                An intelligent collaborative developer toolkit and project infrastructure platform streamlining repo templates, automated testing, and team metrics.
+              </p>
+
+              <button class="chamfer-view-btn view-project-btn" data-project-id="software_forge">
+                <span class="btn-text">VIEW PROJECT</span>
+                <span class="btn-arrow">↗</span>
+              </button>
+
+              <!-- Bottom Angled Tag Chips -->
+              <div class="chamfer-tags-row">
+                <span class="chamfer-chip">DEVELOPER TOOL</span>
+                <span class="chamfer-chip">FULL STACK</span>
+                <span class="chamfer-chip">SYSTEM ARCHITECTURE</span>
+              </div>
+            </div>
+
+            <!-- Right Framed Photo Column with Washi Tapes -->
+            <div class="chamfer-media-col">
+              <div class="chamfer-media-frame">
+                <div class="media-tape tape-tl"></div>
+                <div class="media-tape tape-tr"></div>
+                <div class="media-tape tape-br"></div>
+                <img src="assets/project_software_forge.jpg" alt="SoftwareForge platform UI on mobile and desktop" class="chamfer-media-img" />
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- PLAYGROUND SECTION -->
+    <!-- ============================================== -->
+    <section class="content-section playground-section" id="playground">
+      <div class="playground-header-wrap">
+        <span class="pg-handwritten-subtitle">playground</span>
+        <h2 class="pg-pixel-headline">JUST FOR FUN</h2>
+      </div>
+
+      <!-- Interactive Canvas / Moodboard Stage -->
+      <div class="playground-moodboard-stage" id="moodboardStage">
+        
+        <!-- Interactive Draggable / Clickable Art Cards -->
+        
+        <!-- Card 1: sound! (Crystal Cube) -->
+        <div class="moodboard-card card-sound draggable-pg-card" id="cardSound" data-title="Generative Voxel Sound Matrix" data-tape="sound!" data-img="assets/pg_crystal.png" data-desc="Experimental 3D audio-reactive voxel crystal synthesized using procedural shaders.">
+          <div class="card-tape tape-green">
+            <span>sound!</span>
+          </div>
+          <div class="card-img-wrap">
+            <img src="assets/pg_crystal.png" alt="Generative voxel crystal art" />
+          </div>
+        </div>
+
+        <!-- Card 2: what is this (Gadgets Flatlay) -->
+        <div class="moodboard-card card-gadgets draggable-pg-card" id="cardGadgets" data-title="Minimal EDC Studio Gear" data-tape="what is this" data-img="assets/pg_gadgets.jpg" data-desc="Everyday tactile tools: custom Bluetooth controller, pastel blue silicon case, and high-fidelity audio monitors.">
+          <div class="card-tape tape-green">
+            <span>what is this</span>
+          </div>
+          <div class="card-img-wrap">
+            <img src="assets/pg_gadgets.jpg" alt="Minimal tech flatlay" />
+          </div>
+        </div>
+
+        <!-- Card 3: hello world (Macintosh 128k) -->
+        <div class="moodboard-card card-mac draggable-pg-card" id="cardMac" data-title="Vintage 1984 Macintosh Interface" data-tape="hello world" data-img="assets/pg_mac.png" data-desc="Recreating the iconic Susan Kare MacPaint UI and bitmapped typography in pure SVG & canvas.">
+          <div class="card-tape tape-slate">
+            <span>hello world</span>
+          </div>
+          <div class="card-img-wrap">
+            <img src="assets/pg_mac.png" alt="Retro vintage Macintosh computer" />
+          </div>
+        </div>
+
+        <!-- Card 4: first time (Bauhaus Architecture) -->
+        <div class="moodboard-card card-bauhaus draggable-pg-card" id="cardBauhaus" data-title="Bauhaus Geometric Colonnade" data-tape="first time" data-img="assets/pg_bauhaus.jpg" data-desc="Exploring warm Mediterranean color palettes and strict architectural rhythm in 3D space.">
+          <div class="card-tape tape-mustard">
+            <span>first time</span>
+          </div>
+          <div class="card-img-wrap">
+            <img src="assets/pg_bauhaus.jpg" alt="Bauhaus architectural illustration" />
+          </div>
+        </div>
+
+        <!-- Card 5: 20th, take (Floating 3D Booklet) -->
+        <div class="moodboard-card card-booklet draggable-pg-card" id="cardBooklet" data-title="Experimental Editorial Typography" data-tape="20th, take" data-img="assets/pg_booklet.png" data-desc="Kinetic typography experiments exploring fluid glyph distortion and tactile print layouts.">
+          <div class="card-tape tape-slate">
+            <span>20th, take</span>
+          </div>
+          <div class="card-img-wrap">
+            <img src="assets/pg_booklet.png" alt="3D typography booklet" />
+          </div>
+        </div>
+
+        <!-- Card 6: random shot (Art Gallery Silhouette) -->
+        <div class="moodboard-card card-gallery draggable-pg-card" id="cardGallery" data-title="Exhibition Hall Study" data-tape="random shot" data-img="assets/pg_gallery_silhouette.jpg" data-desc="Capturing human scale, ambient warmth, and dramatic light diffusion in modern brutalist galleries.">
+          <div class="card-tape tape-mustard">
+            <span>random shot</span>
+          </div>
+          <div class="card-img-wrap">
+            <img src="assets/pg_gallery_silhouette.jpg" alt="Modern art gallery silhouette" />
+          </div>
+        </div>
+
+        <!-- Card 7: practicess (3D Purple Desk) -->
+        <div class="moodboard-card card-purple-desk draggable-pg-card" id="cardPurpleDesk" data-title="Claymorphism Creative Studio" data-tape="practicess" data-img="assets/pg_purple_desk.png" data-desc="Soft tactile 3D illustration exploring isometric proportions, cozy materials, and lighting physics.">
+          <div class="card-tape tape-emerald">
+            <span>practicess</span>
+          </div>
+          <div class="card-img-wrap">
+            <img src="assets/pg_purple_desk.png" alt="3D isometric desk illustration" />
+          </div>
+        </div>
+
+        <!-- Card 8: app (Cyberpunk Neon Mobile) -->
+        <div class="moodboard-card card-mobile draggable-pg-card" id="cardMobile" data-title="Cyberpunk HUD System UI" data-tape="app" data-img="assets/pg_mobile_app.jpg" data-desc="High-density data visualization system designed for futuristic wearable devices and spatial glass displays.">
+          <div class="card-tape tape-mustard">
+            <span>app</span>
+          </div>
+          <div class="card-img-wrap">
+            <img src="assets/pg_mobile_app.jpg" alt="Cyberpunk neon mobile HUD" />
+          </div>
+        </div>
+
+        <!-- Zoom / Pan Controls (Bottom Right) -->
+        <div class="moodboard-zoom-controls">
+          <button class="zoom-btn" id="zoomInBtn" title="Zoom In" aria-label="Zoom In">+</button>
+          <button class="zoom-btn" id="zoomOutBtn" title="Zoom Out" aria-label="Zoom Out">−</button>
+        </div>
+
+      </div>
+
+      <!-- Quick Modal for Playground Card Previews -->
+      <div class="modal-backdrop" id="playgroundModal" aria-hidden="true">
+        <div class="modal-card pg-preview-modal-card">
+          <div class="modal-header">
+            <div class="modal-title-wrap">
+              <span class="modal-badge-dot"></span>
+              <h2 class="modal-title" id="pgModalTitle">Creative Experiment</h2>
+            </div>
+            <button class="modal-close-btn" id="closePgModalBtn" aria-label="Close modal">✕</button>
+          </div>
+          <div class="modal-body pg-modal-body">
+            <div class="pg-modal-image-wrap">
+              <img src="" alt="" id="pgModalImg" />
+            </div>
+            <div class="pg-modal-info">
+              <span class="pg-modal-tag" id="pgModalTag">PLAYGROUND</span>
+              <p class="pg-modal-desc" id="pgModalDesc">Description of experiment</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+    <!-- ============================================== -->
+    <!-- CONTACT SECTION (2-Page Interactive Flow) -->
+    <!-- Matches media_1788203389601.png & media_1788203443632.png -->
+    <!-- ============================================== -->
+    <section class="content-section contact-section" id="contact">
+      
+      <!-- ========================================== -->
+      <!-- PAGE 1 / STATE 1: OVERVIEW (media_1788203389601.png) -->
+      <!-- ========================================== -->
+      <div class="contact-view-page active" id="contactPage1">
+        
+        <!-- Top Center Smiley Face Graphic -->
+        <div class="contact-top-smiley-wrap">
+          <div class="contact-big-smiley">
+            <div class="big-smiley-inner">
+              <span class="big-eye eye-l"></span>
+              <span class="big-eye eye-r"></span>
+              <span class="big-cheek cheek-l"></span>
+              <span class="big-cheek cheek-r"></span>
+              <div class="big-smile-curve"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center LET'S TALK Header with Crop Overlay -->
+        <div class="lets-talk-header-container">
+          <div class="lets-talk-crop-box-wrap">
+            <div class="lets-talk-crop-overlay">
+              <div class="crop-corner corner-top-left"></div>
+              <div class="crop-corner corner-top-right"></div>
+              <div class="crop-corner corner-bottom-left"></div>
+              <div class="crop-corner corner-bottom-right"></div>
+              <div class="washi-tape-cyan-corner"></div>
+            </div>
+            <h2 class="pixel-lets-talk">LET'S TALK</h2>
+          </div>
+
+          <p class="lets-talk-handwritten-sub">
+            Got a project, a hard problem, or just want to say hi? Send it over. I read every message.
+          </p>
+        </div>
+
+        <!-- Main Content Area with Bishal Sarkar Widget & Mustard CONTACT Card -->
+        <div class="contact-stage-layout">
+          
+          <!-- Left Floating Message Widget: Bishal Sarkar -->
+          <div class="floating-author-card" id="authorCardBishal">
+            <div class="washi-tape-mustard-top"></div>
+            <div class="author-card-header">
+              <div class="author-avatar-circle">
+                <img src="assets/avatar_profile.jpg" alt="Bishal Sarkar portrait" />
+              </div>
+              <div class="author-info">
+                <span class="author-name">Bishal Sarkar</span>
+              </div>
+            </div>
+            <p class="author-card-bio">
+              B.Tech CSE (DS & ML) @ LPU. Open to Data Science internships, ML research roles, and AI engineering projects.
+            </p>
+            <div class="author-reaction-row">
+              <button class="author-reaction-pill" id="authorReactionBtn">
+                <span class="reaction-icon">⚡</span>
+                <span class="reaction-count" id="reactionCount">1</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Center/Main Mustard CONTACT Card (Clickable to switch to Page 2) -->
+          <div class="mustard-contact-banner" id="triggerContactPage2Btn" title="Click to open contact form">
+            <div class="banner-washi-tape tape-tl"></div>
+            <div class="banner-washi-tape tape-tr"></div>
+            
+            <div class="mustard-banner-inner">
+              <span class="mustard-handwritten-title">let's make something together</span>
+              <h3 class="mustard-pixel-contact">CONTACT</h3>
+              <div class="mustard-drop-line-btn">
+                <span>DROP A LINE ↗</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ========================================== -->
+      <!-- PAGE 2 / STATE 2: INTERACTIVE FORM (media_1788203443632.png) -->
+      <!-- ========================================== -->
+      <div class="contact-view-page" id="contactPage2">
+        
+        <div class="contact-page2-composition">
+          
+          <!-- Left Polaroid (random shot) -->
+          <div class="contact-polaroid polaroid-tilt-left">
+            <div class="washi-tape-piece tape-tl"></div>
+            <div class="washi-tape-piece tape-tr"></div>
+            <div class="polaroid-inner-frame">
+              <img src="assets/pg_gallery_silhouette.jpg" alt="Art gallery exhibition silhouette" class="polaroid-photo" />
+            </div>
+            <div class="polaroid-bottom-bar">
+              <span class="polaroid-caption-desc">random shot</span>
+            </div>
+          </div>
+
+          <!-- Center Active Form Area -->
+          <div class="contact-form-center-container">
+            
+            <!-- Top "say hi" Script with Double Underline -->
+            <div class="say-hi-header-wrap">
+              <span class="say-hi-script">say hi</span>
+              <div class="say-hi-underline">
+                <svg width="45" height="8" viewBox="0 0 45 8" fill="none">
+                  <path d="M2 3 Q 22 7 43 2" stroke="#e8e8df" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M5 6 Q 22 9 39 5" stroke="#e8e8df" stroke-width="1.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Blue Handled Bounding Box with CONTACT -->
+            <div class="blue-handled-contact-box">
+              <div class="blue-handle handle-tl"></div>
+              <div class="blue-handle handle-tr"></div>
+              <div class="blue-handle handle-bl"></div>
+              <div class="blue-handle handle-br"></div>
+              <h2 class="pixel-contact-title">CONTACT</h2>
+            </div>
+
+            <!-- Mustard Form Card Container -->
+            <div class="mustard-form-card">
+              <div class="form-instructions-header">
+                GOT A PROJECT, A HARD PROBLEM, OR JUST WANT TO SAY HI? SEND IT OVER. I READ EVERY MESSAGE.
+              </div>
+
+              <!-- Interactive 2-Step Form -->
+              <form class="mustard-interactive-form" id="mustardContactForm">
+                
+                <!-- Step 1: Message -->
+                <div class="form-step active-step" id="formStep1">
+                  <textarea class="mustard-textarea" id="mustardMessageInput" rows="4" placeholder="Tell me a story, or a project idea..." required></textarea>
+                  <div class="form-btn-row">
+                    <button type="button" class="step-nav-btn next-step-btn" id="toStep2Btn">
+                      <span>NEXT (1/2)</span>
+                    </button>
+                    <button type="button" class="back-to-p1-btn" id="backToPage1Btn">
+                      <span>← Back</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Step 2: Name & Email -->
+                <div class="form-step" id="formStep2">
+                  <div class="step2-fields">
+                    <input type="text" class="mustard-input" id="mustardNameInput" placeholder="Your Name" required />
+                    <input type="email" class="mustard-input" id="mustardEmailInput" placeholder="Your Email Address" required />
+                  </div>
+                  <div class="form-btn-row">
+                    <button type="submit" class="step-nav-btn submit-final-btn" id="submitMustardBtn">
+                      <span>SEND MESSAGE (2/2) 🚀</span>
+                    </button>
+                    <button type="button" class="back-to-p1-btn" id="backToStep1Btn">
+                      <span>← Back</span>
+                    </button>
+                  </div>
+                </div>
+
+              </form>
+
+              <div class="form-submitted-banner" id="mustardFormSuccess">
+                <span>🎉 Message received! Bishal will reply within 24 hours.</span>
+              </div>
+            </div>
+
+            <!-- Bottom Note with Arrow & Clickable Email -->
+            <div class="contact-email-note-wrap">
+              <div class="hand-arrow-email-row">
+                <span class="curved-arrow-icon">⤷</span>
+                <span class="email-note-handwritten">Open to new work and good problems</span>
+              </div>
+              <button class="clickable-copy-email" id="copyContactEmailBtn" title="Click to copy email">
+                <span>krishsarkar246800@gmail.com</span>
+              </button>
+            </div>
+
+            <!-- 2 Rounded Social Buttons: LinkedIn & GitHub -->
+            <div class="contact-social-pills-row">
+              <a href="https://www.linkedin.com/in/bishal18sarkar" target="_blank" rel="noreferrer" class="social-pill-btn">
+                <span class="social-pill-icon">in</span>
+                <span class="social-pill-text">LINKEDIN</span>
+              </a>
+              <a href="https://github.com/bishalsarkar246800-spec" target="_blank" rel="noreferrer" class="social-pill-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                </svg>
+                <span class="social-pill-text">GITHUB</span>
+              </a>
+            </div>
+
+          </div>
+
+          <!-- Right Polaroid (what is this) -->
+          <div class="contact-polaroid polaroid-tilt-right">
+            <div class="washi-tape-piece tape-tl"></div>
+            <div class="washi-tape-piece tape-tr"></div>
+            <div class="polaroid-inner-frame">
+              <img src="assets/pg_gadgets.jpg" alt="Minimal tech gadgets flatlay" class="polaroid-photo" />
+            </div>
+            <div class="polaroid-bottom-bar">
+              <span class="polaroid-caption-desc">what is this</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  <!-- ============================================== -->
+  <!-- FOOTER -->
+  <!-- ============================================== -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <span class="footer-brand">BISHAL • DATA SCIENTIST & ML ENGINEER</span>
+        <span class="footer-city">Chicago, Illinois • Remote Worldwide</span>
+      </div>
+      <div class="footer-right">
+        <button class="back-to-top-btn" id="backToTopBtn">
+          <span>Back to Top</span>
+          <span class="arrow-up">↑</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================== -->
+  <!-- INTERACTIVE CONTACT MODAL -->
+  <!-- ============================================== -->
+  <div class="modal-backdrop" id="contactModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge-dot"></span>
+          <h2 class="modal-title">Let's build something memorable</h2>
+        </div>
+        <button class="modal-close-btn" id="closeModalBtn" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-desc">
+          I'm currently considering select Data Science internships, ML engineering roles, and high-impact AI research projects.
+        </p>
+
+        <!-- Direct Email Fast-Copy Box -->
+        <div class="email-copy-box">
+          <div class="email-details">
+            <span class="email-label">DIRECT INBOX</span>
+            <span class="email-address" id="emailAddressText">krishsarkar246800@gmail.com</span>
+          </div>
+          <button class="copy-email-btn" id="copyEmailBtn">
+            <span class="copy-text" id="copyBtnText">Copy Email</span>
+            <span class="copy-icon">📋</span>
+          </button>
+        </div>
+
+        <!-- Quick Form -->
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="senderName">Your Name</label>
+              <input type="text" id="senderName" placeholder="e.g. Alex Miller" required />
+            </div>
+            <div class="form-group">
+              <label for="senderEmail">Email Address</label>
+              <input type="email" id="senderEmail" placeholder="alex@company.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="senderMessage">Project Details or Note</label>
+            <textarea id="senderMessage" rows="4" placeholder="Tell me about what you're creating or the problem you're tackling..." required></textarea>
+          </div>
+
+          <button type="submit" class="submit-message-btn" id="submitFormBtn">
+            <span>Send Message</span>
+            <span class="send-icon">🚀</span>
+          </button>
+        </form>
+
+        <div class="form-success-message" id="formSuccessMessage">
+          <span>🎉 Message sent! Bishal will get back to you within 24 hours.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- PROJECT CASE STUDY MODAL -->
+  <!-- ============================================== -->
+  <div class="modal-backdrop" id="caseStudyModal" aria-hidden="true">
+    <div class="modal-card case-study-modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="case-study-badge" id="modalProjectTag">CASE STUDY</span>
+          <h2 class="modal-title" id="modalProjectTitle">Project Title</h2>
+        </div>
+        <button class="modal-close-btn" id="closeCaseModalBtn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body case-study-modal-body" id="modalProjectBody">
+        <!-- Content populated via app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-notification" id="toast">
+    <span class="toast-icon">✨</span>
+    <span class="toast-message" id="toastMessage">Email copied to clipboard!</span>
+  </div>
+
+  <!-- Confetti Canvas Container -->
+  <canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+
+  <script src="app.js?v=1788210954"></script>
+</body>
+</html>
