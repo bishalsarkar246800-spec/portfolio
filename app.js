@@ -827,15 +827,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const toastMessage = document.getElementById('toastMessage');
   let toastTimer = null;
 
-  function showToast(message) {
-    if (!toast || !toastMessage) return;
-    toastMessage.textContent = message;
-    toast.classList.add('show');
-
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.classList.remove('show');
-    }, 3000);
+  function showToast() {}, 3000);
   }
 
   // Global escape key
